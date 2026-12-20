@@ -1,0 +1,111 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Setting up Haskell · Programming as Problem Solving · Artem Lensky</title><meta name="description" content="Lectures and exams from COMP1100 Programming as Problem Solving at the ANU, Semester 2, 2020: a first programming course in Haskell."><link rel="canonical" href="https://lensky.com.au/functional-programming/setup.html"><script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';r.dataset.theme=t;try{if(window.self!==window.top||/[?&]embed/.test(location.search))r.classList.add('embed')}catch(e){r.classList.add('embed')}window.addEventListener('storage',function(e){if(e.key==='theme'&&(e.newValue==='dark'||e.newValue==='light'))r.dataset.theme=e.newValue})})();</script><style>:root{--c:#5a8f1f}html[data-theme=dark]{--c:#9cc95c}*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#16181b;font:17px/1.62 Charter,"Bitstream Charter","XCharter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif;-webkit-font-smoothing:antialiased}
+html[data-theme=dark] body{background:#121212;color:#e8e8e8}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--c)}a:hover{text-decoration-color:currentColor}
+.wrap{max-width:980px;margin:0 auto;padding:0 28px}
+.topbar{border-bottom:1px solid #e6e6e6}.topbar .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.topbar img{width:30px;height:30px;border-radius:50%}.topbar .who{font-size:.92rem}.topbar .who a{text-decoration:none;font-weight:700}.topbar .who span{color:#777;margin-left:8px}
+#theme{margin-left:auto;background:none;border:1px solid #dcdcdc;color:inherit;width:32px;height:32px;padding:0;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.hero{padding:34px 0 0;border-bottom:1px solid #e6e6e6;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,transparent),transparent 85%)}
+.code{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.02em;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:999px;padding:2px 11px;margin-bottom:12px}
+h1{font-size:2.35rem;line-height:1.12;margin:0 0 8px;letter-spacing:-.01em}.meta{color:#5d6168;margin:0 0 22px;font-size:.98rem}
+nav.tabs{display:flex;flex-wrap:wrap;gap:2px 26px;font-size:.95rem}nav.tabs a{text-decoration:none;color:#5d6168;padding:10px 0 12px;border-bottom:2px solid transparent}
+nav.tabs a:hover{color:inherit}nav.tabs a.on{color:inherit;font-weight:700;border-bottom-color:var(--c)}
+main{padding:30px 0 56px}h2{font-size:1.28rem;margin:40px 0 12px;letter-spacing:-.005em}main>.wrap>h2:first-child,.grid h2:first-child{margin-top:4px}
+.lead{font-size:1.08rem}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+figure{margin:0}figure img{display:block;width:100%;border-radius:10px;background:#fff;border:1px solid #ececec}figcaption{font-size:.84rem;color:#6b6f76;margin-top:8px;line-height:1.45}
+ul.topics{margin:0;padding-left:1.1em}ul.topics li{margin:5px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:8px}
+.card{display:block;text-decoration:none;border:1px solid #e3e3e3;border-radius:12px;padding:16px 18px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--c);box-shadow:0 2px 14px rgba(0,0,0,.06)}.card b{display:block;font-size:1.02rem;margin-bottom:3px}.card span{color:#5d6168;font-size:.9rem;line-height:1.45}
+.weeks{display:flex;flex-direction:column;gap:12px}
+.week{display:grid;grid-template-columns:46px 1fr;gap:16px;border:1px solid #e6e6e6;border-radius:12px;padding:16px 18px}
+.week .n{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:var(--c);font-size:.95rem}
+.week .n.empty{background:transparent;border:1px solid #d6d6d6;color:#999}
+.week h3{margin:2px 0 8px;font-size:1.04rem;line-height:1.35}.week .note,.item .note{color:#5d6168;font-size:.92rem;margin:-4px 0 10px;line-height:1.5}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.file{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;border:1px solid #dedede;border-radius:8px;padding:6px 11px;font-size:.9rem;line-height:1.3;background:#fafafa;transition:border-color .15s,background .15s}
+.file:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,#fff)}.file small{color:#80848b;font-size:.76rem;white-space:nowrap}
+.items{display:flex;flex-direction:column;gap:12px}.item{border:1px solid #e6e6e6;border-radius:12px;padding:15px 18px}.item h3{margin:0 0 8px;font-size:1.02rem}
+.section-intro{color:#5d6168;margin-top:-4px}
+pre{background:#f5f5f5;border-radius:8px;padding:11px 13px;overflow:auto;font-size:.84rem}
+footer{border-top:1px solid #e6e6e6;padding:22px 0 30px;font-size:.84rem;color:#6b6f76}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+html.embed .topbar,html.embed footer .home{display:none}html.embed .hero{padding-top:22px}
+html[data-theme=dark] .topbar,html[data-theme=dark] .hero,html[data-theme=dark] footer,html[data-theme=dark] .week,html[data-theme=dark] .item,html[data-theme=dark] .card{border-color:#2b2e33}
+html[data-theme=dark] .file{background:#1b1d20;border-color:#30333a}html[data-theme=dark] .file:hover{background:color-mix(in srgb,var(--c) 14%,#1b1d20)}
+html[data-theme=dark] .meta,html[data-theme=dark] nav.tabs a,html[data-theme=dark] .card span,html[data-theme=dark] .week .note,html[data-theme=dark] .item .note,html[data-theme=dark] figcaption,html[data-theme=dark] footer,html[data-theme=dark] .section-intro,html[data-theme=dark] .topbar .who span{color:#9a9ea6}
+html[data-theme=dark] nav.tabs a.on{color:#e8e8e8}html[data-theme=dark] pre{background:#1d1f23}html[data-theme=dark] figure img{border-color:#2b2e33}html[data-theme=dark] #theme{border-color:#30333a}
+@media (max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:1.8rem}.wrap{padding:0 18px}.week{grid-template-columns:1fr}.week .n{width:34px;height:34px}}</style></head><body><div class="topbar"><div class="wrap"><img src="https://lensky.com.au/img/t/me.jpg" alt=""><div class="who"><a href="https://lensky.com.au/">Artem Lensky</a><span>Course archive</span></div><button type="button" id="theme"></button><script>(function(){var b=document.getElementById("theme"),r=document.documentElement;function l(){var d=r.dataset.theme==="dark";b.innerHTML=d?'<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>':'<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';b.title=d?"Switch to day colours":"Switch to night colours";b.setAttribute("aria-label",b.title)}l();b.onclick=function(){r.dataset.theme=r.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}l()}})();</script></div></div><header class="hero"><div class="wrap"><span class="code">COMP1100</span><h1>Programming as Problem Solving</h1><p class="meta">Australian National University · first year · convener, Semester 2, 2020</p><nav class="tabs"><a href="index.html">Overview</a><a href="lectures.html">Lectures</a><a href="invited-talk.html">Invited talk</a><a href="exams.html">Exams</a><a href="setup.html" class="on">Setting up Haskell</a><a href="about.html">About</a></nav></div></header><main><div class="wrap"><p class="section-intro">How to install Stack, GHC and an editor for the course, written for students in 2020. The tools have moved on since, but the steps still show what is needed.</p><h3>Mac OSX and Linux installation steps</h3>
+<h4>Step 1: Install Stack.</h4>
+<p>Stack is a cross-platform program for developing Haskell projects and managing their dependencies.</p>
+<h4>Mac OSX</h4>
+<p>(a) Install homebrew. See <a href="https://brew.sh">https://brew.sh</a> for details</p>
+<pre>&gt; /bin/bash -c &quot;$(curl -fsSL <a href="https://raw.githubusercontent.com/Homebrew/install/master/install.sh)&quot;">https://raw.githubusercontent.com/Homebrew/install/master/install.sh)&quot;</a></pre>
+<p>(b) Install the Haskell tool Stack</p>
+<pre>&gt; brew install stack</pre>
+<h4>Linux</h4>
+<p>(a) Download Stack</p>
+<pre>curl -sSL <a href="https://get.haskellstack.org/">https://get.haskellstack.org/</a> | sh</pre>
+<p>(b) Update your PATH enviroment variable by concatenating the exisiting PATH as follows</p>
+<pre>export PATH=&quot;${HOME}/.local/bin:$PATH&quot;</pre>
+<p>If you use Z shell as a command interpreter for shell scripting, then the above line should be added to</p>
+<pre>~/.zshrc</pre>
+<h4>Step 2: Test GHC’s (The Glasgow Haskell Compiler) interactive environment</h4>
+<p>Open console and run</p>
+<pre>&gt; stack ghci</pre>
+<p>Type the following command and press enter</p>
+<pre>putStrLn &quot;Hello, Haskell!&quot;</pre>
+<p>Exit by typing `:q`</p>
+<h4>Step 3: Test Glasgow Haskell Compiler (ghc)</h4>
+<p>Create a file by typing</p>
+<pre>&gt; nano helloworld.hs</pre>
+<p>where nano is a text editor, any other editor of you choice will work too. Type and save the following code</p>
+<pre>module Main where  
+main :: IO () 
+main = putStrLn &quot;Hello from Haskell!&quot;  </pre>
+<p>Build the program by</p>
+<pre>&gt; stack exec -- ghc helloworld -o helloworld</pre>
+<p>Now test the program by running it</p>
+<pre>&gt; ./helloworld</pre>
+<h4>Step 4: Download VSCode</h4>
+<p>Visual Studio Code is a free source-code editor made by Microsoft for Windows, Linux and macOS. Features include support for debugging, syntax highlighting, intelligent code completion, snippets, code refactoring, and embedded Git. <a href="https://code.visualstudio.com">https://code.visualstudio.com</a> You could also use an OS  software manager to download and install VSCode</p>
+<h4>Step 5: Install VS Code extensions</h4>
+<h4>MacOSX</h4>
+<pre>&gt; git clone <a href="https://github.com/haskell/haskell-ide-engine">https://github.com/haskell/haskell-ide-engine</a> --recursive 
+&gt; cd haskell-ide-engine
+&gt; stack ./install.hs hie
+&gt; stack ./install.hs hie</pre>
+<h4>Linux: Debian 9/Ubuntu 18.04 or earlier</h4>
+<pre>&gt; sudo apt install libicu-dev libtinfo-dev libgmp-dev
+&gt; git clone <a href="https://github.com/haskell/haskell-ide-engine">https://github.com/haskell/haskell-ide-engine</a> --recurse-submodules
+&gt; cd haskell-ide-engine
+&gt; stack ./install.hs hie</pre>
+<h4>Linux: Debian 10/Ubuntu 18.10 or later</h4>
+<pre>&gt; sudo apt install libicu-dev libncurses-dev libgmp-dev # also zlib1g-dev if not installed
+&gt; git clone <a href="https://github.com/haskell/haskell-ide-engine">https://github.com/haskell/haskell-ide-engine</a> --recurse-submodules
+&gt; cd haskell-ide-engine
+&gt; stack ./install.hs hie</pre>
+<h4>Step 6: Install Haskell extension in VSCode</h4>
+<p>Run VSCode, open Code -&gt; Preferences -&gt; Extension. Type “Haskell Language Server” in the Search field. Click “install”. Restart VSCode.</p>
+<h4>Step 7: Install Haskell debugger</h4>
+<p>Run VSCode and open Code -&gt; Preferences -&gt; Extension. Type &quot;phoityne-vscode&quot; in the Search field. Click “install”. Open a terminal and run</p>
+<pre>stack install haskell-dap ghci-dap haskell-debug-adapter</pre>
+<h4>Step 8: Create a new project and test the debugger (<a href="https://github.com/phoityne/hdx4vsc">https://github.com/phoityne/hdx4vsc</a>)</h4>
+<p>1. Open a terminal within VSCode: Terminal -&gt; New Terminal 2. Check that gchi-gap and haskell-debug-adapter are visible to VSCode by running</p>
+<pre>ghci-dap --help</pre>
+<pre>haskell-debug-adapter --version</pre>
+<p>3. Create a project named sample by typing within the openned above terminal</p>
+<pre>stack new sample --bare</pre>
+<p>4. Use VSCode menu to open the folder with the project. 5. Press F7 to build the project, and then press F8 to run the tests. 6. Click on the icon on the left-hand side, that depicts a play button (a triangle) and a small bug on it. Then click &quot;create a launch.json file&quot;. In the popped up  menu, choose &quot;haskell-debug-adapter&quot;. This will setup a build configuration. 7. Open Main.hs and press F10, this should run the code. 8. To set a breakpoint, click to the left of a line number (in the source file e.g. Main.hs) on a dark red dot, a red dot should appear. Press F10 to run the code. Now the executation will stop at the breakpoint.</p>
+<p>!<a href="https://raw.githubusercontent.com/phoityne/hdx4vsc/master/docs/08_quickstart.gif">Debugger installation</a></p>
+<h3>References</h3>
+<h4>Why to study Haskell</h4>
+<p>1. <a href="https://serokell.io/blog/10-reasons-to-use-haskell">https://serokell.io/blog/10-reasons-to-use-haskell</a> 2. <a href="https://www.fpcomplete.com/blog/2018-haskell-survey-results/">https://www.fpcomplete.com/blog/2018-haskell-survey-results/</a></p>
+<h4>IDES</h4>
+<p>1. <a href="https://github.com/haskell/haskell-ide-engine#installation">https://github.com/haskell/haskell-ide-engine#installation</a> 2. <a href="https://www.fpcomplete.com/blog/mainstream-ides-haskell/">https://www.fpcomplete.com/blog/mainstream-ides-haskell/</a></p>
+<h4>GUI</h4>
+<p>1. HsQML then allows you to bind together front-end designs written in QML with back-end logic written in Haskell to create complete applications using the strengths of both. <a href="https://www.gekkou.co.uk/software/hsqml/">https://www.gekkou.co.uk/software/hsqml/</a> 2.  <a href="https://wiki.haskell.org/Gtk2Hs">https://wiki.haskell.org/Gtk2Hs</a></p>
+<h4>Cool examples</h4>
+<p>1. Gaussian smoothing implemented in Haskell and compared to Python. <a href="https://gist.github.com/maksbotan/03d34a4a463b6fe91093e7f85d90a9b4#file-1_text-md">https://gist.github.com/maksbotan/03d34a4a463b6fe91093e7f85d90a9b4#file-1_text-md</a> 2. Generating fractal set</p>
+<h4>Books or tutorials</h4>
+<p>1. <a href="http://book.realworldhaskell.org">http://book.realworldhaskell.org</a> 2. <a href="https://www.seas.upenn.edu/~cis194/spring13/lectures.html">https://www.seas.upenn.edu/~cis194/spring13/lectures.html</a> 3. <a href="https://www.fpcomplete.com/blog/">https://www.fpcomplete.com/blog/</a> 4. <a href="https://www.fpcomplete.com/haskell/tutorial/stack-script/">https://www.fpcomplete.com/haskell/tutorial/stack-script/</a></p></div></main><footer><div class="wrap"><span>Artem Lensky · Australian National University</span><span class="home"><a href="https://lensky.com.au/courses/comp1100.html">Course page on lensky.com.au</a></span><span>CC BY 4.0 for documents, MIT for code</span></div></footer></body></html>
